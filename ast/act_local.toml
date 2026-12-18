@@ -1,0 +1,9 @@
+base_dir = "/nexus/posix0/MIA-astro-env/eschinner/reho/"
+ast_dir  = "/nexus/posix0/MIA-astro-env/eschinner/reho/centres/ecmz_clusters/artificial_star_tests/"
+out_dir  = "/nexus/posix0/MIA-astro-env/eschinner/reho/centres/ecmz_clusters/artificial_star_tests/ast_output/synthetic_test/"
+fits_file = "{ast_dir}hlsp_{proj}_jwst_nircam_{galaxy}_{band_lower}_v4p1_anchor-at{band_lower}.fits"
+psf_file  = "{base_dir}jwst_kernels/data/PSF/NIRCam_PSF_filter_{band}.fits"
+
+# Path to the configs to be used for photometry
+phot_config = "/nexus/posix0/MIA-astro-env/eschinner/reho/centres/jwst_aperture_photometry/config/config_ast.toml"
+phot_local  = "/nexus/posix0/MIA-astro-env/eschinner/reho/centres/jwst_aperture_photometry/config/mpcdf_ast.toml"

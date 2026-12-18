@@ -1,0 +1,76 @@
+[target]
+
+galaxy = "NGC1672"
+proj = "4793"
+
+
+[parameters.bands]
+
+bands = ["F200W", "F300M"]   
+hdu = 0                         # 0 for the blank images
+
+[parameters.input]
+
+num_sources = 500
+source_type = 'cluster'
+cluster_profile = 'moffat'
+flux_source = 'synthetic'
+seed = 1672
+
+[parameters.profile]
+
+fwhm_min_arcsec = 0.03
+fwhm_max_arcsec = 0.15
+moffat_eta = 2.5
+king_c = 30
+
+[parameters.clusters]
+
+
+cluster_tables = [                     # joined column-wise
+    "cluster_params_tanchon_all_cb19_met.fits",
+    "cluster_fluxes_tanchon_all_cb19_met.fits",
+]
+cluster_property_columns = ["age", "mass", "attenuation", "metallicity"]   # copied to the catalogues
+cluster_flux_to_mjy = 1.0         # multiply table fluxes by this to get mJy
+distance_mpc = 13.6 
+
+[parameters.region]
+
+# crop output to the region
+# center_x = 1024.0
+# center_y = 1024.0
+# region_size = 500
+save_cutout = false                    
+
+[parameters.placement]
+
+use_light_profile = false
+profile_file = false
+profile_hdu = 0
+profile_smooth_sigma_pix = 20
+
+
+[recover]
+
+run_phot_original = false     # true: do photometry, false: read catalog
+run_phot_injected = false
+match_radius_arcsec = 0.067    # ~1 NIRCam LW pixel
+max_dmag = 0.75     # |m_measured - m_injected| limit, comment out to skip the flux check
+min_snr = 2      
+outlier_sigma = 2        # flux outliers: |measured - injected| > outlier_sigma * std of the residuals
+cutout_arcsec = 1.6     
+zoom_half_arcsec = 4.0  
+
+[blank]
+
+is_blank = true
+nx = 2000
+ny = 2000
+mode = 1
+noise_sigma = 0.05
+sky = 0.1
+ra = 0.0
+dec = 0.0
+seed = 3351                   # each band gets seed + its index, so the noise differs
+pixel_scale = { F200W = 0.031, F300M = 0.063 }   # arcsec/pix per band (NIRCam SW / LW)
